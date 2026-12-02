@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WELCOME SANITY — Official Streetwear Storefront</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Space Mono for Streetwear Editorial Look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Space Mono', 'monospace'],
+                    },
+                    colors: {
+                        brandRed: '#E60000',
+                        brandBlack: '#111111',
+                        brandGray: '#F4F4F5',
+                    },
+                    animation: {
+                        'marquee': 'marquee 22s linear infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar & Utility Tweaks */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFFFFF;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #111111;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E60000;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-white text-brandBlack font-sans antialiased selection:bg-brandRed selection:text-white">
+
+    <!-- 1. TOP MARQUEE ANNOUNCEMENT BAR -->
+    <div class="bg-brandRed text-white text-xs font-mono uppercase tracking-widest py-2 overflow-hidden border-b border-brandBlack relative z-50">
+        <div class="flex whitespace-nowrap animate-marquee">
+            <span class="mx-6 font-bold">WELCOME SANITY — VOLUME 01 "MINDSET" DROP NOW AVAILABLE</span>
+            <span class="mx-6">///</span>
+            <span class="mx-6">FREE SHIPPING INDONESIA WIDE ON ORDERS OVER IDR 500K</span>
+            <span class="mx-6">///</span>
+            <span class="mx-6 font-bold">100% HEAVYWEIGHT COMBED COTTON 20S & 24S</span>
+            <span class="mx-6">///</span>
+            <span class="mx-6 font-bold">WELCOME SANITY — VOLUME 01 "MINDSET" DROP NOW AVAILABLE</span>
+            <span class="mx-6">///</span>
+            <span class="mx-6">FREE SHIPPING INDONESIA WIDE ON ORDERS OVER IDR 500K</span>
+            <span class="mx-6">///</span>
+            <span class="mx-6 font-bold">100% HEAVYWEIGHT COMBED COTTON 20S & 24S</span>
+            <span class="mx-6">///</span>
+        </div>
+    </div>
+
+    <!-- 2. STICKY NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brandBlack">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Left Nav Links (Desktop) -->
+                <nav class="hidden md:flex items-center space-x-8 text-xs font-bold tracking-widest uppercase">
+                    <a href="#catalog" class="hover:text-brandRed transition-colors">New Arrivals</a>
+                    <a href="#catalog" class="hover:text-brandRed transition-colors">Catalog</a>
+                    <a href="#lookbook" class="hover:text-brandRed transition-colors">Lookbook</a>
+                    <button onclick="openSizeGuide()" class="hover:text-brandRed transition-colors uppercase">Size Guide</button>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 -ml-2 text-brandBlack hover:text-brandRed focus:outline-none" aria-label="Menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+
+                <!-- Center Brand Logo -->
+                <a href="#" class="flex items-center gap-2 group">
+                    <div class="w-6 h-6 bg-brandRed rounded-sm flex items-center justify-center text-white font-black text-xs tracking-tighter group-hover:rotate-12 transition-transform">
+                        WS
+                    </div>
+                    <span class="text-xl sm:text-2xl font-black tracking-tighter uppercase text-brandBlack">
+                        WELCOME<span class="text-brandRed">SANITY</span>
+                    </span>
+                </a>
+
+                <!-- Right Cart & Actions -->
+                <div class="flex items-center space-x-4">
+                    <button onclick="openSizeGuide()" class="hidden sm:inline-block md:hidden text-xs font-mono uppercase underline hover:text-brandRed">
+                        Size
+                    </button>
+                    <button onclick="toggleCart()" class="relative flex items-center gap-2 bg-brandBlack text-white hover:bg-brandRed transition-colors px-4 py-2.5 rounded-md text-xs font-bold uppercase tracking-wider">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                        </svg>
+                        <span class="hidden sm:inline">Cart</span>
+                        <span id="cart-badge" class="bg-brandRed text-white group-hover:bg-white group-hover:text-brandBlack font-mono text-[11px] font-bold px-1.5 py-0.5 rounded-sm transition-colors">
+                            0
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Nav -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-brandBlack px-4 py-4 space-y-3">
+            <a href="#catalog" onclick="toggleMobileMenu()" class="block text-sm font-bold uppercase tracking-wider py-1 hover:text-brandRed">New Arrivals</a>
+            <a href="#catalog" onclick="toggleMobileMenu()" class="block text-sm font-bold uppercase tracking-wider py-1 hover:text-brandRed">Catalog</a>
+            <a href="#lookbook" onclick="toggleMobileMenu()" class="block text-sm font-bold uppercase tracking-wider py-1 hover:text-brandRed">Lookbook</a>
+            <button onclick="toggleMobileMenu(); openSizeGuide();" class="block text-sm font-bold uppercase tracking-wider py-1 hover:text-brandRed">Size Guide</button>
+        </div>
+    </header>
+
+    <!-- 3. HERO SECTION (Editorial Streetwear Grid) -->
+    <section class="border-b border-brandBlack bg-brandGray">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+                <!-- Left Editorial Typography -->
+                <div class="lg:col-span-7 p-6 sm:p-12 lg:p-16 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-brandBlack bg-white">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 bg-brandRed/10 border border-brandRed text-brandRed font-mono text-xs font-bold uppercase tracking-widest rounded-sm mb-6">
+                            <span class="w-2 h-2 rounded-full bg-brandRed animate-pulse"></span>
+                            DROP 01 // COLLECTION 2026
+                        </div>
+                        <h1 class="text-5xl sm:text-7xl font-black tracking-tighter uppercase leading-[0.92] text-brandBlack mb-6">
+                            CHAOS IN <br>
+                            <span class="text-brandRed">THE MIND.</span><br>
+                            CALM IN <br>
+                            THE FIT.
+                        </h1>
+                        <p class="text-sm sm:text-base text-neutral-600 max-w-md font-normal leading-relaxed mb-8">
+                            Siluet boxy-oversized dengan material Heavyweight Cotton 20s & 24s. Dirancang untuk menemani riuh kepala di tengah hiruk pikuk kota.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-4">
+                        <a href="#catalog" class="inline-flex items-center justify-center bg-brandRed text-white hover:bg-brandBlack font-bold text-xs sm:text-sm uppercase tracking-widest px-8 py-4 rounded-md transition-all shadow-sm">
+                            Shop Drop 01
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </a>
+                        <button onclick="openSizeGuide()" class="inline-flex items-center justify-center bg-white text-brandBlack border border-brandBlack hover:bg-brandBlack hover:text-white font-mono text-xs uppercase tracking-wider px-6 py-4 rounded-md transition-colors">
+                            Size Chart [CM]
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Featured Graphic T-Shirt Showcase -->
+                <div class="lg:col-span-5 relative bg-brandGray p-8 sm:p-12 flex flex-col items-center justify-center overflow-hidden min-h-[420px]">
+                    <!-- Background Giant Watermark -->
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
+                        <span class="text-[120px] font-black text-black/[0.04] tracking-tighter uppercase leading-none -rotate-12">
+                            SANITY
+                        </span>
+                    </div>
+
+                    <!-- Technical Spec Tag -->
+                    <div class="absolute top-4 left-4 right-4 flex justify-between items-center font-mono text-[11px] text-neutral-500 uppercase">
+                        <span>FIG 01. SIGNATURE BOXY</span>
+                        <span class="text-brandRed font-bold">LIMITED STOCK</span>
+                    </div>
+
+                    <!-- Custom SVG Hero T-Shirt Illustration -->
+                    <div class="relative w-64 sm:w-72 transition-transform duration-500 hover:scale-105">
+                        <svg viewBox="0 0 400 440" class="w-full h-auto drop-shadow-xl">
+                            <!-- T-Shirt Base White -->
+                            <path d="M115 45 L155 30 Q200 52 245 30 L285 45 L365 110 L325 165 L285 135 L285 405 L115 405 L115 135 L75 165 L35 110 Z" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+                            <!-- Collar Ribbing -->
+                            <path d="M153 31 Q200 62 247 31 Q242 44 200 68 Q158 44 153 31 Z" fill="#F4F4F5" stroke="#111111" stroke-width="2.5"/>
+                            <!-- Subtle Fold Lines -->
+                            <path d="M115 135 Q125 115 120 95" fill="none" stroke="#E4E4E7" stroke-width="2"/>
+                            <path d="M285 135 Q275 115 280 95" fill="none" stroke="#E4E4E7" stroke-width="2"/>
+                            <!-- Chest Graphic Print -->
+                            <rect x="148" y="135" width="104" height="135" fill="#E60000" rx="2"/>
+                            <text x="200" y="168" font-family="Inter, sans-serif" font-weight="900" font-size="16" fill="#FFFFFF" text-anchor="middle" letter-spacing="-0.5">WELCOME</text>
+                            <text x="200" y="186" font-family="Inter, sans-serif" font-weight="900" font-size="16" fill="#111111" text-anchor="middle" letter-spacing="-0.5">SANITY®</text>
+                            <line x1="160" y1="196" x2="240" y2="196" stroke="#FFFFFF" stroke-width="1.5"/>
+                            <circle cx="200" cy="224" r="16" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+                            <path d="M192 224 L208 224 M200 216 L200 232" stroke="#FFFFFF" stroke-width="2"/>
+                            <text x="200" y="256" font-family="Space Mono, monospace" font-size="8" fill="#FFFFFF" text-anchor="middle">VOL.01 // EST. 2026</text>
+                            <!-- Bottom Hem Tag -->
+                            <rect x="128" y="380" width="26" height="14" fill="#111111" rx="1"/>
+                            <text x="141" y="389" font-family="Space Mono, monospace" font-size="6" fill="#E60000" text-anchor="middle" font-weight="bold">WS</text>
+                        </svg>
+                    </div>
+
+                    <!-- Floating Bottom Caption -->
+                    <div class="mt-4 bg-white border border-brandBlack px-4 py-2 rounded-md flex items-center gap-3 shadow-sm">
+                        <span class="w-2.5 h-2.5 bg-brandRed rounded-full"></span>
+                        <span class="font-mono text-xs font-bold uppercase">Sanity Check Boxy Tee — IDR 199K</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PRODUCT CATALOG SECTION -->
+    <section id="catalog" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header & Category Filter -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-6 border-b border-brandBlack gap-4">
+            <div>
+                <span class="font-mono text-xs text-brandRed font-bold uppercase tracking-widest block mb-1">// ARCHIVE & NEW RELEASE</span>
+                <h2 class="text-3xl sm:text-4xl font-black uppercase tracking-tighter">Drop 01 Catalog</h2>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="flex flex-wrap gap-2" id="filter-buttons">
+                <button onclick="filterProducts('ALL')" data-filter="ALL" class="filter-btn active bg-brandBlack text-white px-4 py-2 rounded-md text-xs font-bold uppercase tracking-wider transition-colors">
+                    All Items (6)
+                </button>
+                <button onclick="filterProducts('BOXY')" data-filter="BOXY" class="filter-btn bg-brandGray text-brandBlack hover:bg-neutral-200 px-4 py-2 rounded-md text-xs font-bold uppercase tracking-wider transition-colors">
+                    Boxy Fit
+                </button>
+                <button onclick="filterProducts('HEAVYWEIGHT')" data-filter="HEAVYWEIGHT" class="filter-btn bg-brandGray text-brandBlack hover:bg-neutral-200 px-4 py-2 rounded-md text-xs font-bold uppercase tracking-wider transition-colors">
+                    Heavyweight 20s
+                </button>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <!-- Rendered dynamically via JavaScript -->
+        </div>
+    </section>
+
+    <!-- 5. EDITORIAL LOOKBOOK & BRAND MANIFESTO STRIP -->
+    <section id="lookbook" class="border-t border-b border-brandBlack bg-brandBlack text-white">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12">
+            <!-- Bold Brand Statement -->
+            <div class="lg:col-span-6 p-8 sm:p-14 lg:p-16 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-neutral-800">
+                <div>
+                    <span class="inline-block bg-brandRed text-white font-mono text-xs font-bold uppercase px-2.5 py-1 rounded-sm mb-6">
+                        MANIFESTO // 001
+                    </span>
+                    <h3 class="text-3xl sm:text-5xl font-black uppercase tracking-tighter leading-none mb-6">
+                        SANITY IS NOT <br>
+                        <span class="text-brandRed">THE ABSENCE</span> <br>
+                        OF NOISE.
+                    </h3>
+                    <p class="text-neutral-400 text-sm sm:text-base leading-relaxed mb-8">
+                        WELCOME SANITY lahir dari keseharian generasi urban yang terus bergerak cepat. Setiap potongan kaos dirancang dengan standar jahitan rantai presisi, sablon plastisol tahan lama, dan potongan kerah tebal yang tidak mudah melar.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4 pt-6 border-t border-neutral-800 font-mono">
+                    <div>
+                        <span class="text-brandRed text-xl sm:text-2xl font-bold block">100%</span>
+                        <span class="text-[11px] text-neutral-400 uppercase">Combed Cotton</span>
+                    </div>
+                    <div>
+                        <span class="text-brandRed text-xl sm:text-2xl font-bold block">235</span>
+                        <span class="text-[11px] text-neutral-400 uppercase">GSM Fabric</span>
+                    </div>
+                    <div>
+                        <span class="text-brandRed text-xl sm:text-2xl font-bold block">IDN</span>
+                        <span class="text-[11px] text-neutral-400 uppercase">Crafted Local</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lookbook Visual Grid -->
+            <div class="lg:col-span-6 grid grid-cols-2 bg-neutral-900">
+                <div class="p-6 sm:p-8 border-r border-b border-neutral-800 flex flex-col justify-between relative group overflow-hidden">
+                    <span class="font-mono text-[10px] text-neutral-500">LOOK_01 // STUDIO</span>
+                    <div class="my-6 flex items-center justify-center">
+                        <div class="w-28 h-36 border-2 border-white/80 rounded-sm flex flex-col items-center justify-center p-2 group-hover:border-brandRed transition-colors">
+                            <span class="text-xs font-black tracking-tighter text-center">WELCOME<br><span class="text-brandRed">SANITY</span></span>
+                            <span class="mt-2 text-[9px] font-mono text-neutral-400">20S BOXY</span>
+                        </div>
+                    </div>
+                    <span class="font-mono text-xs uppercase text-neutral-300">Oversized Drop Shoulder</span>
+                </div>
+
+                <div class="p-6 sm:p-8 border-b border-neutral-800 flex flex-col justify-between bg-brandRed text-white relative overflow-hidden">
+                    <span class="font-mono text-[10px] text-white/80">LOOK_02 // DETAIL</span>
+                    <div class="my-6">
+                        <p class="text-2xl sm:text-3xl font-black uppercase tracking-tighter leading-none">
+                            HIGH DENSITY PLASTISOL INK
+                        </p>
+                    </div>
+                    <span class="font-mono text-xs uppercase">Sharp Texture & Matte Finish</span>
+                </div>
+
+                <div class="p-6 sm:p-8 border-r border-neutral-800 flex flex-col justify-between bg-white text-brandBlack">
+                    <span class="font-mono text-[10px] text-neutral-500">LOOK_03 // COLLAR</span>
+                    <div class="my-6">
+                        <p class="text-xl sm:text-2xl font-black uppercase tracking-tighter leading-tight">
+                            2.8 CM RIBBED NECKLINE
+                        </p>
+                    </div>
+                    <span class="font-mono text-xs uppercase text-brandRed font-bold">Anti-Stretch Construction</span>
+                </div>
+
+                <div class="p-6 sm:p-8 flex flex-col justify-between relative">
+                    <span class="font-mono text-[10px] text-neutral-500">LOOK_04 // PACKAGING</span>
+                    <div class="my-6 flex items-center justify-center">
+                        <div class="px-3 py-2 border border-dashed border-neutral-600 font-mono text-xs text-center text-neutral-300">
+                            ZIPLOCK BAG +<br>STICKER PACK
+                        </div>
+                    </div>
+                    <span class="font-mono text-xs uppercase text-neutral-400">Included Every Order</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FOOTER -->
+    <footer class="bg-white text-brandBlack">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-brandBlack">
+                <!-- Brand Info -->
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-6 h-6 bg-brandRed rounded-sm flex items-center justify-center text-white font-black text-xs">WS</div>
+                        <span class="text-2xl font-black tracking-tighter uppercase">WELCOME<span class="text-brandRed">SANITY</span></span>
+                    </div>
+                    <p class="text-sm text-neutral-600 max-w-sm mb-6 leading-relaxed">
+                        Independent streetwear label based in Indonesia. Exploring modern chaos through clean typography and heavyweight garments.
+                    </p>
+                    <div class="flex space-x-4 font-mono text-xs font-bold uppercase">
+                        <a href="#catalog" class="underline hover:text-brandRed">Instagram</a>
+                        <a href="#catalog" class="underline hover:text-brandRed">TikTok</a>
+                        <a href="#catalog" class="underline hover:text-brandRed">Shopee</a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="md:col-span-3 space-y-2.5 text-xs font-bold uppercase tracking-wider">
+                    <p class="font-mono text-neutral-400 mb-3">Customer Care</p>
+                    <button onclick="openSizeGuide()" class="block hover:text-brandRed uppercase">Size Guide</button>
+                    <a href="#catalog" class="block hover:text-brandRed">Shipping & Returns</a>
+                    <a href="#catalog" class="block hover:text-brandRed">Wash Care Instructions</a>
+                    <a href="#catalog" class="block hover:text-brandRed">Track Order</a>
+                </div>
+
+                <!-- Newsletter Form -->
+                <div class="md:col-span-4">
+                    <p class="font-mono text-xs text-neutral-400 uppercase mb-3">Join The Sanity Club</p>
+                    <p class="text-xs text-neutral-600 mb-4">Dapatkan akses awal untuk rilis Drop berikutnya dan kode diskon eksklusif.</p>
+                    <form onsubmit="handleNewsletter(event)" class="flex gap-2">
+                        <input type="email" id="newsletter-email" required placeholder="EMAIL@KAMU.COM" class="w-full border border-brandBlack rounded-md px-3.5 py-2.5 text-xs font-mono focus:outline-none focus:border-brandRed">
+                        <button type="submit" class="bg-brandBlack text-white hover:bg-brandRed px-5 py-2.5 rounded-md text-xs font-bold uppercase tracking-wider transition-colors shrink-0">
+                            Join
+                        </button>
+                    </form>
+                    <p id="newsletter-msg" class="text-xs font-mono text-brandRed mt-2 hidden">Terima kasih! Kamu sudah terdaftar di list VIP.</p>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-neutral-500 gap-4">
+                <p>© 2026 WELCOME SANITY STUDIO. ALL RIGHTS RESERVED.</p>
+                <p>DESIGNED FOR THE RESTLESS MIND.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- INTERACTIVE MODALS & SLIDE-OVER CART DRAWER -->
+    <!-- ========================================== -->
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-brandBlack text-white border-l-4 border-brandRed px-4 py-3 rounded-md shadow-xl flex items-center gap-3">
+            <span class="w-2 h-2 rounded-full bg-brandRed"></span>
+            <span id="toast-message" class="text-xs font-mono uppercase tracking-wide">Item ditambahkan ke keranjang</span>
+        </div>
+    </div>
+
+    <!-- SLIDE-OVER SHOPPING CART DRAWER -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div onclick="toggleCart()" class="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"></div>
+
+        <!-- Drawer Panel -->
+        <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
+            <div class="w-screen max-w-md bg-white border-l border-brandBlack flex flex-col justify-between shadow-2xl">
+                <!-- Cart Header -->
+                <div class="px-6 py-5 border-b border-brandBlack flex items-center justify-between bg-brandGray">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 bg-brandRed rounded-full"></span>
+                        <h3 class="text-base font-black uppercase tracking-tight">Your Cart (<span id="drawer-count">0</span>)</h3>
+                    </div>
+                    <button onclick="toggleCart()" class="p-1.5 text-brandBlack hover:text-brandRed rounded-md">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Free Shipping Progress Bar -->
+                <div class="px-6 py-3 bg-white border-b border-neutral-200">
+                    <p id="shipping-text" class="text-[11px] font-mono uppercase text-neutral-600 mb-1.5">
+                        Belanja <span class="text-brandRed font-bold">Rp 500.000</span> lagi untuk Gratis Ongkir!
+                    </p>
+                    <div class="w-full h-1.5 bg-neutral-200 rounded-full overflow-hidden">
+                        <div id="shipping-bar" class="h-full bg-brandRed transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Cart Items Container -->
+                <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+                    <!-- Rendered via JS -->
+                </div>
+
+                <!-- Cart Footer / Subtotal -->
+                <div id="cart-footer" class="p-6 border-t border-brandBlack bg-brandGray hidden">
+                    <div class="flex justify-between items-center mb-2 text-xs font-mono text-neutral-500">
+                        <span>SHIPPING</span>
+                        <span id="cart-shipping-cost">CALCULATED AT CHECKOUT</span>
+                    </div>
+                    <div class="flex justify-between items-center mb-5">
+                        <span class="text-sm font-black uppercase">Subtotal</span>
+                        <span id="cart-subtotal" class="text-lg font-black font-mono text-brandRed">Rp 0</span>
+                    </div>
+                    <button onclick="openCheckoutModal()" class="w-full bg-brandRed text-white hover:bg-brandBlack font-bold text-xs uppercase tracking-widest py-4 rounded-md transition-colors shadow-sm">
+                        Proceed to Checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIZE GUIDE MODAL -->
+    <div id="size-guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div onclick="closeSizeGuide()" class="fixed inset-0 bg-black/60 backdrop-blur-xs"></div>
+        <div class="relative bg-white border border-brandBlack rounded-lg max-w-lg w-full p-6 sm:p-8 shadow-2xl z-10">
+            <div class="flex items-center justify-between pb-4 border-b border-brandBlack mb-5">
+                <div>
+                    <span class="font-mono text-[11px] text-brandRed font-bold uppercase">SPECIFICATIONS</span>
+                    <h3 class="text-xl font-black uppercase tracking-tight">Boxy & Heavyweight Size Chart</h3>
+                </div>
+                <button onclick="closeSizeGuide()" class="p-1.5 hover:text-brandRed">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <p class="text-xs text-neutral-600 mb-4 leading-relaxed">
+                Semua kaos <strong>WELCOME SANITY</strong> menggunakan potongan <em>Modern Boxy Streetwear</em> (lebar dada lebih lega dengan panjang pas). Ukuran dalam satuan Sentimeter (CM).
+            </p>
+
+            <div class="overflow-x-auto border border-brandBlack rounded-md">
+                <table class="w-full text-left border-collapse font-mono text-xs">
+                    <thead>
+                        <tr class="bg-brandBlack text-white uppercase">
+                            <th class="py-3 px-4">Size</th>
+                            <th class="py-3 px-4">Chest (Lebar)</th>
+                            <th class="py-3 px-4">Length (Panjang)</th>
+                            <th class="py-3 px-4">Sleeve (Lengan)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-neutral-200">
+                        <tr class="hover:bg-brandGray">
+                            <td class="py-3 px-4 font-bold text-brandRed">S</td>
+                            <td class="py-3 px-4">54 cm</td>
+                            <td class="py-3 px-4">67 cm</td>
+                            <td class="py-3 px-4">22 cm</td>
+                        </tr>
+                        <tr class="hover:bg-brandGray">
+                            <td class="py-3 px-4 font-bold text-brandRed">M</td>
+                            <td class="py-3 px-4">57 cm</td>
+                            <td class="py-3 px-4">70 cm</td>
+                            <td class="py-3 px-4">23 cm</td>
+                        </tr>
+                        <tr class="hover:bg-brandGray">
+                            <td class="py-3 px-4 font-bold text-brandRed">L</td>
+                            <td class="py-3 px-4">60 cm</td>
+                            <td class="py-3 px-4">72 cm</td>
+                            <td class="py-3 px-4">24 cm</td>
+                        </tr>
+                        <tr class="hover:bg-brandGray">
+                            <td class="py-3 px-4 font-bold text-brandRed">XL</td>
+                            <td class="py-3 px-4">63 cm</td>
+                            <td class="py-3 px-4">75 cm</td>
+                            <td class="py-3 px-4">25 cm</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-[11px] font-mono text-neutral-500 mt-3">*Toleransi penyusutan jahitan ± 1 - 1.5 cm.</p>
+        </div>
+    </div>
+
+    <!-- CHECKOUT MODAL -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div onclick="closeCheckoutModal()" class="fixed inset-0 bg-black/70 backdrop-blur-xs"></div>
+        <div class="relative bg-white border border-brandBlack rounded-lg max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl z-10">
+            
+            <!-- Checkout Form View -->
+            <div id="checkout-form-view">
+                <div class="flex items-center justify-between pb-4 border-b border-brandBlack mb-5">
+                    <div>
+                        <span class="font-mono text-[11px] text-brandRed font-bold uppercase">SECURE ORDER</span>
+                        <h3 class="text-xl font-black uppercase tracking-tight">Checkout Summary</h3>
+                    </div>
+                    <button onclick="closeCheckoutModal()" class="p-1.5 hover:text-brandRed">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Mini Order Summary -->
+                <div id="checkout-summary-list" class="bg-brandGray border border-neutral-200 rounded-md p-4 mb-5 space-y-2 text-xs font-mono">
+                    <!-- Populated via JS -->
+                </div>
+
+                <form onsubmit="submitOrder(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase mb-1">Nama Lengkap *</label>
+                        <input type="text" required placeholder="Contoh: Raka Pratama" class="w-full border border-brandBlack rounded-md px-3.5 py-2.5 text-sm focus:outline-none focus:border-brandRed">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase mb-1">No. WhatsApp *</label>
+                            <input type="tel" required placeholder="0812xxxxxxxx" class="w-full border border-brandBlack rounded-md px-3.5 py-2.5 text-sm focus:outline-none focus:border-brandRed">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase mb-1">Metode Pembayaran *</label>
+                            <select class="w-full border border-brandBlack rounded-md px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-brandRed">
+                                <option value="QRIS">QRIS Instant (Otomatis)</option>
+                                <option value="BCA">BCA Virtual Account</option>
+                                <option value="MANDIRI">Mandiri Virtual Account</option>
+                                <option value="COD">COD (Bayar di Tempat)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase mb-1">Alamat Lengkap Pengiriman *</label>
+                        <textarea required rows="2" placeholder="Nama jalan, nomor rumah, kecamatan, kota, kode pos..." class="w-full border border-brandBlack rounded-md px-3.5 py-2.5 text-sm focus:outline-none focus:border-brandRed"></textarea>
+                    </div>
+
+                    <div class="pt-3 border-t border-neutral-200 flex items-center justify-between">
+                        <div>
+                            <span class="block text-[11px] font-mono text-neutral-500">TOTAL PEMBAYARAN</span>
+                            <span id="checkout-total-price" class="text-lg font-black font-mono text-brandRed">Rp 0</span>
+                        </div>
+                        <button type="submit" class="bg-brandRed text-white hover:bg-brandBlack font-bold text-xs uppercase tracking-widest px-6 py-3.5 rounded-md transition-colors">
+                            Buat Pesanan
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Order Success View -->
+            <div id="checkout-success-view" class="hidden text-center py-6">
+                <div class="w-14 h-14 bg-brandRed text-white rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <span class="font-mono text-xs text-brandRed font-bold uppercase tracking-widest">ORDER CONFIRMED</span>
+                <h3 class="text-2xl font-black uppercase tracking-tight mt-1 mb-2">Terima Kasih!</h3>
+                <p class="text-xs text-neutral-600 max-w-sm mx-auto mb-6 leading-relaxed">
+                    Pesananmu <span id="order-id-display" class="font-mono font-bold text-brandBlack">#WS-8821</span> telah kami terima. Detail invoice & resi pengiriman akan dikirimkan via WhatsApp.
+                </p>
+                <button onclick="finishOrderAndReset()" class="bg-brandBlack text-white hover:bg-brandRed font-bold text-xs uppercase tracking-widest px-8 py-3.5 rounded-md transition-colors">
+                    Kembali Belanja
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT APPLICATION LOGIC               -->
+    <!-- ========================================== -->
+    <script>
+        // 1. PRODUCT CATALOG DATA
+        const products = [
+            {
+                id: 'ws-01',
+                name: 'SANITY CHECK BOXY TEE',
+                variant: 'OPTIC WHITE',
+                price: 199000,
+                category: 'BOXY',
+                material: '20s Heavyweight Cotton',
+                badge: 'BEST SELLER',
+                shirtColor: '#FFFFFF',
+                strokeColor: '#111111',
+                accentColor: '#E60000',
+                graphicType: 'box-red'
+            },
+            {
+                id: 'ws-02',
+                name: 'NOISE IN MY HEAD TEE',
+                variant: 'CRIMSON RED',
+                price: 215000,
+                category: 'HEAVYWEIGHT',
+                material: '24s Combed Cotton',
+                badge: 'NEW DROP',
+                shirtColor: '#E60000',
+                strokeColor: '#111111',
+                accentColor: '#FFFFFF',
+                graphicType: 'typo-wave'
+            },
+            {
+                id: 'ws-03',
+                name: 'PARADOX ARCHIVE TEE',
+                variant: 'JET BLACK',
+                price: 229000,
+                category: 'HEAVYWEIGHT',
+                material: '20s Heavyweight 235GSM',
+                badge: 'LIMITED',
+                shirtColor: '#18181B',
+                strokeColor: '#000000',
+                accentColor: '#E60000',
+                graphicType: 'crosshair'
+            },
+            {
+                id: 'ws-04',
+                name: 'OVERTHINKING CLUB TEE',
+                variant: 'OPTIC WHITE',
+                price: 189000,
+                category: 'BOXY',
+                material: '24s Combed Cotton',
+                badge: '',
+                shirtColor: '#FFFFFF',
+                strokeColor: '#111111',
+                accentColor: '#111111',
+                graphicType: 'minimal-badge'
+            },
+            {
+                id: 'ws-05',
+                name: 'LOST & FOUND SANITY TEE',
+                variant: 'OFF-WHITE',
+                price: 219000,
+                category: 'BOXY',
+                material: '20s Heavyweight Cotton',
+                badge: 'DROP 01',
+                shirtColor: '#F4F4F5',
+                strokeColor: '#111111',
+                accentColor: '#E60000',
+                graphicType: 'barcode'
+            },
+            {
+                id: 'ws-06',
+                name: 'SYSTEM ERROR V2 TEE',
+                variant: 'JET BLACK / RED',
+                price: 229000,
+                category: 'HEAVYWEIGHT',
+                material: '20s Heavyweight 235GSM',
+                badge: 'HOT',
+                shirtColor: '#18181B',
+                strokeColor: '#000000',
+                accentColor: '#FFFFFF',
+                graphicType: 'box-red'
+            }
+        ];
+
+        // State Management
+        let cart = [];
+        let selectedSizes = {}; // Tracks active size per product card
+
+        // Initialize default sizes to 'L'
+        products.forEach(p => selectedSizes[p.id] = 'L');
+
+        // Format Currency IDR
+        function formatIDR(number) {
+            return 'Rp ' + number.toLocaleString('id-ID');
+        }
+
+        // Generate Stylized T-Shirt SVG Graphic for Each Product
+        function generateTeeSVG(product, isBackView = false) {
+            const { shirtColor, strokeColor, accentColor, graphicType } = product;
+            const collarFill = shirtColor === '#18181B' ? '#27272A' : '#E4E4E7';
+            
+            let graphicOverlay = '';
+
+            if (!isBackView) {
+                // FRONT DESIGN
+                if (graphicType === 'box-red') {
+                    graphicOverlay = `
+                        <rect x="155" y="135" width="90" height="110" fill="#E60000" rx="2"/>
+                        <text x="200" y="165" font-family="Inter, sans-serif" font-weight="900" font-size="13" fill="#FFFFFF" text-anchor="middle">WELCOME</text>
+                        <text x="200" y="180" font-family="Inter, sans-serif" font-weight="900" font-size="13" fill="#111111" text-anchor="middle">SANITY</text>
+                        <circle cx="200" cy="212" r="14" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+                        <text x="200" y="238" font-family="Space Mono, monospace" font-size="7" fill="#FFFFFF" text-anchor="middle">VOL.01</text>
+                    `;
+                } else if (graphicType === 'typo-wave') {
+                    graphicOverlay = `
+                        <text x="200" y="155" font-family="Inter, sans-serif" font-weight="900" font-size="18" fill="${accentColor}" text-anchor="middle" letter-spacing="-1">NOISE IN</text>
+                        <text x="200" y="175" font-family="Inter, sans-serif" font-weight="900" font-size="18" fill="#111111" text-anchor="middle" letter-spacing="-1">MY HEAD</text>
+                        <rect x="155" y="186" width="90" height="4" fill="${accentColor}"/>
+                        <text x="200" y="204" font-family="Space Mono, monospace" font-size="8" fill="${accentColor}" text-anchor="middle">WELCOME SANITY®</text>
+                    `;
+                } else if (graphicType === 'crosshair') {
+                    graphicOverlay = `
+                        <circle cx="200" cy="185" r="36" fill="none" stroke="#E60000" stroke-width="2.5"/>
+                        <line x1="150" y1="185" x2="250" y2="185" stroke="#E60000" stroke-width="2"/>
+                        <line x1="200" y1="135" x2="200" y2="235" stroke="#E60000" stroke-width="2"/>
+                        <rect x="168" y="175" width="64" height="20" fill="#18181B"/>
+                        <text x="200" y="188" font-family="Inter, sans-serif" font-weight="900" font-size="10" fill="#FFFFFF" text-anchor="middle">PARADOX</text>
+                    `;
+                } else if (graphicType === 'minimal-badge') {
+                    graphicOverlay = `
+                        <rect x="220" y="130" width="42" height="18" fill="#E60000" rx="1"/>
+                        <text x="241" y="142" font-family="Inter, sans-serif" font-weight="900" font-size="8" fill="#FFFFFF" text-anchor="middle">WS®</text>
+                        <text x="200" y="210" font-family="Space Mono, monospace" font-size="9" fill="#111111" text-anchor="middle" font-weight="bold">OVERTHINKING CLUB</text>
+                    `;
+                } else if (graphicType === 'barcode') {
+                    graphicOverlay = `
+                        <rect x="155" y="145" width="90" height="65" fill="#111111" rx="2"/>
+                        <text x="200" y="168" font-family="Inter, sans-serif" font-weight="900" font-size="12" fill="#FFFFFF" text-anchor="middle">LOST SANITY</text>
+                        <text x="200" y="184" font-family="Space Mono, monospace" font-size="8" fill="#E60000" text-anchor="middle">|||| || ||| |||| ||</text>
+                        <text x="200" y="198" font-family="Space Mono, monospace" font-size="7" fill="#FFFFFF" text-anchor="middle">IDN-2026-005</text>
+                    `;
+                }
+            } else {
+                // BACK DESIGN (Large Editorial Backprint)
+                const backTextColor = shirtColor === '#18181B' ? '#FFFFFF' : '#111111';
+                graphicOverlay = `
+                    <text x="200" y="125" font-family="Space Mono, monospace" font-size="8" fill="#E60000" text-anchor="middle" font-weight="bold">[ BACK PRINT VIEW ]</text>
+                    <text x="200" y="165" font-family="Inter, sans-serif" font-weight="900" font-size="22" fill="${backTextColor}" text-anchor="middle" letter-spacing="-1">WELCOME</text>
+                    <text x="200" y="190" font-family="Inter, sans-serif" font-weight="900" font-size="22" fill="#E60000" text-anchor="middle" letter-spacing="-1">SANITY</text>
+                    <rect x="150" y="205" width="100" height="85" fill="none" stroke="${backTextColor}" stroke-width="2"/>
+                    <text x="200" y="242" font-family="Space Mono, monospace" font-size="9" fill="${backTextColor}" text-anchor="middle">CHAOS IN THE MIND</text>
+                    <text x="200" y="258" font-family="Space Mono, monospace" font-size="9" fill="#E60000" text-anchor="middle">CALM IN THE FIT</text>
+                `;
+            }
+
+            return `
+                <svg viewBox="0 0 400 430" class="w-full h-auto drop-shadow-md transition-transform duration-300 group-hover:scale-105">
+                    <path d="M115 45 L155 30 Q200 52 245 30 L285 45 L365 110 L325 165 L285 135 L285 400 L115 400 L115 135 L75 165 L35 110 Z" fill="${shirtColor}" stroke="${strokeColor}" stroke-width="2.5"/>
+                    <path d="M153 31 Q200 ${isBackView ? '45' : '62'} 247 31 Q242 44 200 ${isBackView ? '48' : '68'} Q158 44 153 31 Z" fill="${collarFill}" stroke="${strokeColor}" stroke-width="2"/>
+                    ${graphicOverlay}
+                </svg>
+            `;
+        }
+
+        // 2. RENDER PRODUCT CATALOG
+        function renderProducts(filter = 'ALL') {
+            const grid = document.getElementById('product-grid');
+            const filtered = filter === 'ALL' 
+                ? products 
+                : products.filter(p => p.category === filter);
+
+            grid.innerHTML = filtered.map(product => {
+                const activeSize = selectedSizes[product.id];
+                return `
+                <div class="group border border-brandBlack bg-white rounded-md overflow-hidden flex flex-col justify-between transition-all hover:shadow-lg">
+                    <!-- Product Image Area with Front/Back Hover Toggle -->
+                    <div class="relative bg-brandGray p-6 sm:p-8 flex items-center justify-center border-b border-brandBlack aspect-square overflow-hidden">
+                        ${product.badge ? `
+                            <span class="absolute top-3 left-3 z-10 bg-brandRed text-white font-mono text-[10px] font-bold uppercase px-2.5 py-1 rounded-sm tracking-wider">
+                                ${product.badge}
+                            </span>
+                        ` : ''}
+
+                        <span class="absolute top-3 right-3 z-10 font-mono text-[10px] text-neutral-500 uppercase bg-white/80 px-2 py-0.5 rounded-sm border border-neutral-300">
+                            Hover: Back View
+                        </span>
+
+                        <!-- Front View -->
+                        <div class="w-48 sm:w-56 transition-opacity duration-300 group-hover:opacity-0">
+                            ${generateTeeSVG(product, false)}
+                        </div>
+
+                        <!-- Back View (Shown on Hover) -->
+                        <div class="w-48 sm:w-56 absolute inset-0 m-auto flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 pointer-events-none">
+                            ${generateTeeSVG(product, true)}
+                        </div>
+                    </div>
+
+                    <!-- Product Details & Controls -->
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between text-[11px] font-mono text-neutral-500 uppercase mb-1">
+                                <span>${product.material}</span>
+                                <span>${product.variant}</span>
+                            </div>
+                            <h3 class="text-base sm:text-lg font-black uppercase tracking-tight text-brandBlack mb-1">
+                                ${product.name}
+                            </h3>
+                            <p class="text-base font-mono font-bold text-brandRed mb-4">
+                                ${formatIDR(product.price)}
+                            </p>
+                        </div>
+
+                        <div>
+                            <!-- Size Selector -->
+                            <div class="mb-4">
+                                <div class="flex justify-between items-center mb-1.5">
+                                    <span class="text-[11px] font-mono uppercase text-neutral-500">Select Size:</span>
+                                    <button onclick="openSizeGuide()" class="text-[11px] font-mono underline text-neutral-500 hover:text-brandRed">Size Chart</button>
+                                </div>
+                                <div class="grid grid-cols-4 gap-2">
+                                    ${['S', 'M', 'L', 'XL'].map(size => `
+                                        <button 
+                                            onclick="selectSize('${product.id}', '${size}')"
+                                            class="py-2 text-xs font-mono font-bold rounded-sm border transition-colors ${
+                                                activeSize === size 
+                                                ? 'bg-brandBlack text-white border-brandBlack' 
+                                                : 'bg-white text-brandBlack border-neutral-300 hover:border-brandBlack'
+                                            }">
+                                            ${size}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Add to Cart Button -->
+                            <button 
+                                onclick="addToCart('${product.id}')"
+                                class="w-full bg-brandBlack text-white hover:bg-brandRed active:scale-[0.99] font-bold text-xs uppercase tracking-widest py-3.5 rounded-md transition-all flex items-center justify-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                                </svg>
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        // Filter Products Handler
+        function filterProducts(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.remove('bg-brandGray', 'text-brandBlack', 'hover:bg-neutral-200');
+                    btn.classList.add('bg-brandBlack', 'text-white');
+                } else {
+                    btn.classList.remove('bg-brandBlack', 'text-white');
+                    btn.classList.add('bg-brandGray', 'text-brandBlack', 'hover:bg-neutral-200');
+                }
+            });
+            renderProducts(category);
+        }
+
+        // Select Size on Product Card
+        function selectSize(productId, size) {
+            selectedSizes[productId] = size;
+            // Re-render keeping current filter active
+            const activeFilter = document.querySelector('.filter-btn.bg-brandBlack').dataset.filter;
+            renderProducts(activeFilter);
+        }
+
+        // 3. SHOPPING CART LOGIC
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const size = selectedSizes[productId];
+            const cartItemKey = `${productId}-${size}`;
+
+            const existingItem = cart.find(item => item.key === cartItemKey);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({
+                    key: cartItemKey,
+                    id: product.id,
+                    name: product.name,
+                    variant: product.variant,
+                    price: product.price,
+                    size: size,
+                    qty: 1,
+                    shirtColor: product.shirtColor
+                });
+            }
+
+            updateCartUI();
+            showToast(`${product.name} (${size}) ditambahkan!`);
+        }
+
+        function updateQuantity(key, delta) {
+            const itemIndex = cart.findIndex(item => item.key === key);
+            if (itemIndex > -1) {
+                cart[itemIndex].qty += delta;
+                if (cart[itemIndex].qty <= 0) {
+                    cart.splice(itemIndex, 1);
+                }
+                updateCartUI();
+            }
+        }
+
+        function removeFromCart(key) {
+            cart = cart.filter(item => item.key !== key);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            // Update Navbar & Drawer Badges
+            document.getElementById('cart-badge').textContent = totalItems;
+            document.getElementById('drawer-count').textContent = totalItems;
+
+            // Update Free Shipping Progress Bar (Threshold: Rp 500.000)
+            const freeShipThreshold = 500000;
+            const progressPct = Math.min((subtotal / freeShipThreshold) * 100, 100);
+            document.getElementById('shipping-bar').style.width = `${progressPct}%`;
+            
+            const shippingText = document.getElementById('shipping-text');
+            if (subtotal >= freeShipThreshold) {
+                shippingText.innerHTML = `<span class="text-brandRed font-bold">SELAMAT!</span> Kamu mendapatkan GRATIS ONGKIR!`;
+            } else {
+                const remaining = freeShipThreshold - subtotal;
+                shippingText.innerHTML = `Belanja <span class="text-brandRed font-bold">${formatIDR(remaining)}</span> lagi untuk Gratis Ongkir!`;
+            }
+
+            // Render Cart Items
+            const cartContainer = document.getElementById('cart-items');
+            const cartFooter = document.getElementById('cart-footer');
+
+            if (cart.length === 0) {
+                cartFooter.classList.add('hidden');
+                cartContainer.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-14 h-14 bg-brandGray rounded-full flex items-center justify-center mb-4 text-neutral-400">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                            </svg>
+                        </div>
+                        <p class="text-sm font-black uppercase mb-1">Keranjang Masih Kosong</p>
+                        <p class="text-xs text-neutral-500 mb-6">Pilih kaos favoritmu dari Drop 01 sekarang.</p>
+                        <button onclick="toggleCart()" class="bg-brandBlack text-white hover:bg-brandRed text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-md transition-colors">
+                            Lihat Katalog
+                        </button>
+                    </div>
+                `;
+            } else {
+                cartFooter.classList.remove('hidden');
+                document.getElementById('cart-subtotal').textContent = formatIDR(subtotal);
+
+                cartContainer.innerHTML = cart.map(item => `
+                    <div class="flex gap-4 border border-neutral-200 p-3.5 rounded-md bg-white">
+                        <!-- Mini Color Swatch Box -->
+                        <div class="w-16 h-20 rounded-sm border border-brandBlack shrink-0 flex items-center justify-center" style="background-color: ${item.shirtColor}">
+                            <span class="font-black text-[10px] px-1.5 py-0.5 bg-brandRed text-white rounded-xs">WS</span>
+                        </div>
+
+                        <div class="flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-start gap-2">
+                                    <h4 class="text-xs font-black uppercase leading-snug">${item.name}</h4>
+                                    <button onclick="removeFromCart('${item.key}')" class="text-neutral-400 hover:text-brandRed text-xs font-mono">✕</button>
+                                </div>
+                                <p class="text-[11px] font-mono text-neutral-500 mt-0.5">SIZE: <span class="text-brandBlack font-bold">${item.size}</span> // ${item.variant}</p>
+                            </div>
+
+                            <div class="flex items-center justify-between mt-3">
+                                <span class="text-xs font-mono font-bold text-brandRed">${formatIDR(item.price * item.qty)}</span>
+                                
+                                <!-- Qty Controls -->
+                                <div class="flex items-center border border-brandBlack rounded-sm">
+                                    <button onclick="updateQuantity('${item.key}', -1)" class="px-2 py-0.5 text-xs font-bold hover:bg-brandGray">-</button>
+                                    <span class="px-2.5 py-0.5 text-xs font-mono font-bold border-x border-brandBlack">${item.qty}</span>
+                                    <button onclick="updateQuantity('${item.key}', 1)" class="px-2 py-0.5 text-xs font-bold hover:bg-brandGray">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // 4. DRAWER, MODALS & NOTIFICATIONS
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function openSizeGuide() {
+            const modal = document.getElementById('size-guide-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSizeGuide() {
+            const modal = document.getElementById('size-guide-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openCheckoutModal() {
+            toggleCart(); // Close cart drawer first
+            const modal = document.getElementById('checkout-modal');
+            document.getElementById('checkout-form-view').classList.remove('hidden');
+            document.getElementById('checkout-success-view').classList.add('hidden');
+
+            // Populate Checkout Summary
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const shippingCost = subtotal >= 500000 ? 0 : 20000;
+            const grandTotal = subtotal + shippingCost;
+
+            const summaryList = document.getElementById('checkout-summary-list');
+            summaryList.innerHTML = cart.map(item => `
+                <div class="flex justify-between">
+                    <span>${item.qty}x ${item.name} (${item.size})</span>
+                    <span class="font-bold">${formatIDR(item.price * item.qty)}</span>
+                </div>
+            `).join('') + `
+                <div class="border-t border-neutral-300 pt-2 mt-2 flex justify-between text-neutral-600">
+                    <span>Ongkos Kirim (Reguler)</span>
+                    <span>${shippingCost === 0 ? '<span class="text-brandRed font-bold">GRATIS</span>' : formatIDR(shippingCost)}</span>
+                </div>
+            `;
+
+            document.getElementById('checkout-total-price').textContent = formatIDR(grandTotal);
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            const randomOrderNum = Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('order-id-display').textContent = `#WS-${randomOrderNum}`;
+            document.getElementById('checkout-form-view').classList.add('hidden');
+            document.getElementById('checkout-success-view').classList.remove('hidden');
+        }
+
+        function finishOrderAndReset() {
+            cart = [];
+            updateCartUI();
+            closeCheckoutModal();
+        }
+
+        function handleNewsletter(e) {
+            e.preventDefault();
+            document.getElementById('newsletter-email').value = '';
+            document.getElementById('newsletter-msg').classList.remove('hidden');
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        // Initial Render on Load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts('ALL');
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
